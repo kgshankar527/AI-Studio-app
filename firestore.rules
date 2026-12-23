@@ -1,0 +1,184 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core identity and path validation helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidMonthKey(monthKey) {
+      return monthKey is string && monthKey.size() == 7 && monthKey.matches('^[0-9]{4}_(0[1-9]|1[0-2])$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidUserDoc(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'email', 'companyName', 'companyAddress',
+          'workerName', 'workerId', 'workerAddress', 'mobile',
+          'photoDataUrl', 'dayRate', 'allTimeRate', 'stdHrs',
+          'allTimeMode', 'pinEnabled', 'bioEnabled',
+          'hideSalaryByDefault', 'pinHash', 'lastDriveBackupAt',
+          'lastDriveFileId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'email', 'companyName', 'companyAddress',
+          'workerName', 'workerId', 'workerAddress', 'mobile',
+          'photoDataUrl', 'dayRate', 'allTimeRate', 'stdHrs',
+          'allTimeMode', 'pinEnabled', 'bioEnabled',
+          'hideSalaryByDefault', 'pinHash', 'lastDriveBackupAt',
+          'lastDriveFileId', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && isBoundedString(data.email, 254)
+        && isBoundedString(data.companyName, 120)
+        && isBoundedString(data.companyAddress, 260)
+        && isBoundedString(data.workerName, 120)
+        && isBoundedString(data.workerId, 64)
+        && isBoundedString(data.workerAddress, 260)
+        && isBoundedString(data.mobile, 32)
+        && isBoundedString(data.photoDataUrl, 250000)
+        && data.dayRate is number && data.dayRate >= 0 && data.dayRate <= 1000000
+        && data.allTimeRate is number && data.allTimeRate >= 0 && data.allTimeRate <= 100000
+        && data.stdHrs is number && data.stdHrs >= 1 && data.stdHrs <= 24
+        && (data.allTimeMode == 'all' || data.allTimeMode == 'extra')
+        && data.pinEnabled is bool
+        && data.bioEnabled is bool
+        && data.hideSalaryByDefault is bool
+        && isBoundedString(data.pinHash, 128)
+        && isBoundedString(data.lastDriveBackupAt, 80)
+        && isBoundedString(data.lastDriveFileId, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMonthDoc(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'year', 'month', 'entries',
+          'summaryPresent', 'summaryAbsent', 'summaryHalf',
+          'summaryHours', 'summaryDeduction', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'year', 'month', 'entries',
+          'summaryPresent', 'summaryAbsent', 'summaryHalf',
+          'summaryHours', 'summaryDeduction', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.year is int && data.year >= 2000 && data.year <= 2100
+        && data.month is int && data.month >= 1 && data.month <= 12
+        && data.entries is map && data.entries.size() <= 31
+        && data.summaryPresent is int && data.summaryPresent >= 0 && data.summaryPresent <= 31
+        && data.summaryAbsent is int && data.summaryAbsent >= 0 && data.summaryAbsent <= 31
+        && data.summaryHalf is int && data.summaryHalf >= 0 && data.summaryHalf <= 31
+        && data.summaryHours is number && data.summaryHours >= 0 && data.summaryHours <= 1000
+        && data.summaryDeduction is number && data.summaryDeduction >= 0 && data.summaryDeduction <= 10000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Private UID-isolated user profile and settings
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserDoc(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserDoc(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Update company & worker profile
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'email', 'companyName', 'companyAddress', 'workerName',
+            'workerId', 'workerAddress', 'mobile', 'photoDataUrl', 'updatedAt'
+          ]) ||
+          // Action: Update salary calculation rules
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'dayRate', 'allTimeRate', 'stdHrs', 'allTimeMode', 'updatedAt'
+          ]) ||
+          // Action: Update app lock & security settings
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'pinEnabled', 'bioEnabled', 'hideSalaryByDefault', 'pinHash', 'updatedAt'
+          ]) ||
+          // Action: Record Google Drive backup metadata
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'lastDriveBackupAt', 'lastDriveFileId', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedUser() && isValidId(userId) && isOwner(userId);
+
+      // UID-isolated monthly attendance sheets
+      match /months/{monthKey} {
+        allow get: if isValidId(userId) && isValidMonthKey(monthKey) && isOwner(userId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && isOwner(userId)
+          && isValidMonthDoc(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && isOwner(userId)
+          && isValidMonthDoc(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().year == existing().year
+          && incoming().month == existing().month
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'entries', 'summaryPresent', 'summaryAbsent', 'summaryHalf',
+            'summaryHours', 'summaryDeduction', 'updatedAt'
+          ])
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isVerifiedUser()
+          && isValidId(userId)
+          && isValidMonthKey(monthKey)
+          && isOwner(userId);
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Self Attendance Pro",
+  "description": "Personal and worker attendance tracking with A4 printable cards, overtime & salary calculation, PDF export, bilingual EN/Hindi support, PIN lock, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

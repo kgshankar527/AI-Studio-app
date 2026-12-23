@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PIN &amp; Biometric Lock — Self Attendance Pro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6b454947baec9afb===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'present': '#15803D',
+        'on-present': '#FFFFFF',
+        'present-container': '#DCFCE7',
+        'on-present-container': '#14532D',
+        'half-day': '#B45309',
+        'on-half-day': '#FFFFFF',
+        'half-day-container': '#FEF3C7',
+        'on-half-day-container': '#78350F',
+        'light-primary': '#0047C1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#155EEF',
+        'light-on-primary-container': '#E7EAFF',
+        'light-secondary': '#475C9A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#A5B9FE',
+        'light-on-secondary-container': '#334885',
+        'light-tertiary': '#943000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#BD3F00',
+        'light-on-tertiary-container': '#FFE6DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#191B24',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E7E7F3',
+        'light-surface-container-highest': '#E1E1EE',
+        'light-on-surface': '#191B24',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737687',
+        'light-outline-variant': '#C3C6D8',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FC',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002979',
+        'dark-primary-container': '#155EEF',
+        'dark-on-primary-container': '#E7EAFF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#142C69',
+        'dark-secondary-container': '#314683',
+        'dark-on-secondary-container': '#A2B6FB',
+        'dark-tertiary': '#FFB59B',
+        'dark-on-tertiary': '#5B1A00',
+        'dark-tertiary-container': '#BD3F00',
+        'dark-on-tertiary-container': '#FFE6DE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E1E1EE',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#191B24',
+        'dark-surface-container': '#1D1F28',
+        'dark-surface-container-high': '#272A33',
+        'dark-surface-container-highest': '#32343E',
+        'dark-on-surface': '#E1E1EE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D8',
+        'dark-outline': '#8D90A1',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E1E1EE',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#0052DC',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between max-w-md mx-auto px-gutter-xl py-section bg-light-surface dark:bg-dark-surface">
+
+    <!-- Lock Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-lg">
+      <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container">
+        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">lock</span>
+      </span>
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Enter App PIN</h1>
+      <p id="pin-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Self Attendance Pro is locked to protect your records</p>
+    </header>
+
+    <!-- 4-Digit PIN Dots & Keypad -->
+    <main class="flex flex-col items-center gap-gutter-xl my-auto">
+      <div class="flex items-center justify-center gap-gutter-lg" aria-label="4-digit PIN progress">
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary"></span>
+      </div>
+
+      <p id="pin-error" hidden role="alert" data-design-text-token="body-sm" class="font-body text-body-sm text-light-error dark:text-dark-error">Incorrect PIN. Try again.</p>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-gutter-md w-full max-w-[280px]">
+        <button type="button" data-digit="1" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">1</button>
+        <button type="button" data-digit="2" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">2</button>
+        <button type="button" data-digit="3" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">3</button>
+        <button type="button" data-digit="4" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">4</button>
+        <button type="button" data-digit="5" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">5</button>
+        <button type="button" data-digit="6" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">6</button>
+        <button type="button" data-digit="7" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">7</button>
+        <button type="button" data-digit="8" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">8</button>
+        <button type="button" data-digit="9" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">9</button>
+
+        <button id="biometric-btn" type="button" aria-label="Unlock with fingerprint" class="h-16 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[26px]">fingerprint</span>
+        </button>
+        <button type="button" data-digit="0" class="h-16 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface active:bg-light-surface-container-high">0</button>
+        <button id="backspace-btn" type="button" aria-label="Delete digit" class="h-16 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface dark:text-dark-on-surface">
+          <span class="material-symbols-outlined text-[22px]">backspace</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer Actions -->
+    <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md">
+      <a href="../auth/Auth.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">
+        <span data-design-text-token="label-sm">Switch Account</span>
+      </a>
+      <a href="../settings/Settings.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span data-design-text-token="label-sm">Manage PIN in Settings</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let pin = '';
+      let savedPin = '1234';
+      try {
+        const stored = localStorage.getItem('sap_pin');
+        if (stored && /^\d{4}$/.test(stored)) savedPin = stored;
+      } catch (e) {}
+
+      const dots = document.querySelectorAll('.pin-dot');
+      const errEl = document.getElementById('pin-error');
+
+      function updateDots() {
+        dots.forEach(function (dot, idx) {
+          if (idx < pin.length) {
+            dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary bg-light-primary dark:bg-dark-primary';
+          } else {
+            dot.className = 'pin-dot w-4 h-4 rounded-full border-2 border-light-primary dark:border-dark-primary';
+          }
+        });
+      }
+
+      function unlockApp() {
+        document.getElementById('pin-subtitle').innerHTML = 'Unlocked — <a href="../dashboard/Dashboard.html" class="underline text-light-primary dark:text-dark-primary font-label">Open Dashboard</a>';
+      }
+
+      function checkPin() {
+        if (pin.length === 4) {
+          if (pin === savedPin) {
+            unlockApp();
+          } else {
+            errEl.removeAttribute('hidden');
+            pin = '';
+            setTimeout(updateDots, 250);
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-digit]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (pin.length >= 4) return;
+          errEl.setAttribute('hidden', '');
+          pin += btn.getAttribute('data-digit');
+          updateDots();
+          checkPin();
+        });
+      });
+
+      document.getElementById('backspace-btn').addEventListener('click', function () {
+        pin = pin.slice(0, -1);
+        updateDots();
+      });
+
+      document.getElementById('biometric-btn').addEventListener('click', function () {
+        unlockApp();
+      });
+    })();
+  </script>
+
+
+</body></html>

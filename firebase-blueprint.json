@@ -1,0 +1,215 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private UID-isolated worker profile, salary calculation preferences, security settings, and Drive backup metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user owning this document.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Authenticated user email address.",
+          "maxLength": 254
+        },
+        "companyName": {
+          "type": "string",
+          "description": "Company display name printed on A4 attendance cards.",
+          "maxLength": 120
+        },
+        "companyAddress": {
+          "type": "string",
+          "description": "Company street address printed on A4 attendance cards.",
+          "maxLength": 260
+        },
+        "workerName": {
+          "type": "string",
+          "description": "Worker full name.",
+          "maxLength": 120
+        },
+        "workerId": {
+          "type": "string",
+          "description": "Worker identifier badge code.",
+          "maxLength": 64
+        },
+        "workerAddress": {
+          "type": "string",
+          "description": "Worker residential address.",
+          "maxLength": 260
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Optional worker mobile phone number.",
+          "maxLength": 32
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "description": "Optional small resized avatar image data URL.",
+          "maxLength": 250000
+        },
+        "dayRate": {
+          "type": "number",
+          "description": "Daily wage rate in INR."
+        },
+        "allTimeRate": {
+          "type": "number",
+          "description": "Hourly All Time rate in INR."
+        },
+        "stdHrs": {
+          "type": "number",
+          "description": "Standard working hours per day."
+        },
+        "allTimeMode": {
+          "type": "string",
+          "enum": ["all", "extra"],
+          "description": "Whether All Time counts all entered hours or only hours above stdHrs."
+        },
+        "pinEnabled": {
+          "type": "boolean",
+          "description": "Whether 4-digit app PIN lock is enabled."
+        },
+        "bioEnabled": {
+          "type": "boolean",
+          "description": "Whether biometric unlock is enabled."
+        },
+        "hideSalaryByDefault": {
+          "type": "boolean",
+          "description": "Whether salary totals are hidden by default on Dashboard."
+        },
+        "pinHash": {
+          "type": "string",
+          "description": "SHA-256 hex digest of the user's 4-digit app lock PIN (empty if unset).",
+          "maxLength": 128
+        },
+        "lastDriveBackupAt": {
+          "type": "string",
+          "description": "Display label of the last Google Drive backup timestamp.",
+          "maxLength": 80
+        },
+        "lastDriveFileId": {
+          "type": "string",
+          "description": "Google Drive file ID for Self Attendance Pro Auto Backup.json.",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "companyName",
+        "companyAddress",
+        "workerName",
+        "workerId",
+        "workerAddress",
+        "mobile",
+        "photoDataUrl",
+        "dayRate",
+        "allTimeRate",
+        "stdHrs",
+        "allTimeMode",
+        "pinEnabled",
+        "bioEnabled",
+        "hideSalaryByDefault",
+        "pinHash",
+        "lastDriveBackupAt",
+        "lastDriveFileId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyAttendance": {
+      "title": "MonthlyAttendance",
+      "description": "Single worker attendance sheet for a specific YYYY_MM month stored under the owning user UID.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "year": {
+          "type": "integer",
+          "description": "4-digit calendar year (2000-2100)."
+        },
+        "month": {
+          "type": "integer",
+          "description": "Calendar month number (1-12)."
+        },
+        "entries": {
+          "type": "object",
+          "description": "Map of day-of-month string keys (1..31) to row objects containing status, hours, deduction, and signature."
+        },
+        "summaryPresent": {
+          "type": "integer",
+          "description": "Cached count of Present days in the month."
+        },
+        "summaryAbsent": {
+          "type": "integer",
+          "description": "Cached count of Absent days in the month."
+        },
+        "summaryHalf": {
+          "type": "integer",
+          "description": "Cached count of Half Days in the month."
+        },
+        "summaryHours": {
+          "type": "number",
+          "description": "Cached sum of All Time hours in the month."
+        },
+        "summaryDeduction": {
+          "type": "number",
+          "description": "Cached sum of deductions (उपादेयता) in the month."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the month document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "year",
+        "month",
+        "entries",
+        "summaryPresent",
+        "summaryAbsent",
+        "summaryHalf",
+        "summaryHours",
+        "summaryDeduction",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "UID-isolated private profile, salary settings, security configuration, and Drive backup reference."
+    },
+    "/users/{userId}/months/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthlyAttendance" },
+      "description": "UID-isolated monthly attendance records keyed by YYYY_MM."
+    }
+  }
+}
